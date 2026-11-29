@@ -1,20 +1,16 @@
-import {
-  Badge,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/shared/components/ui";
+import { Badge } from "@/shared/components/ui";
 import {
   BtnV2,
+  FiltersBox,
+  SearchInputGroup,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-  FiltersBox,
 } from "@/shared/components/common";
 
-import { RotateCcw, Search, Star } from "lucide-react";
+import { RotateCcw, Star } from "lucide-react";
 
 import { useQueryStates } from "nuqs";
 import { reviewsParams } from "../utils/reviews-params";
@@ -25,21 +21,12 @@ export const ReviewsFilters = () => {
   return (
     <section className="reviews-filters">
       <FiltersBox className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <InputGroup className="h-10 min-h-10 min-w-0 flex-1">
-          <InputGroupAddon
-            align="inline-start"
-            className="px-3 text-text-muted"
-          >
-            <Search size={18} aria-hidden="true" />
-          </InputGroupAddon>
-
-          <InputGroupInput
-            type="search"
-            value={search}
-            onChange={(event) => setParams({ search: event.target.value })}
-            placeholder="ابحث باسم المستخدم أو التعليق..."
-          />
-        </InputGroup>
+        <SearchInputGroup
+          className="min-w-0 flex-1"
+          value={search}
+          onChange={(event) => setParams({ search: event.target.value })}
+          placeholder="ابحث باسم المستخدم أو التعليق..."
+        />
 
         <div className="flex flex-col min-[540px]:flex-row flex-wrap min-[540px]:items-center gap-3">
           <Select

@@ -24,3 +24,5 @@ export {
   SelectValue,
 } from "./select-v2";
 export { FiltersBox } from "./filters-box";
+export { TabCount } from "./tab-count";
+export { SearchInputGroup } from "./search-input-group";

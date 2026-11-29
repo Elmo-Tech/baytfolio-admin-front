@@ -3,6 +3,7 @@ export { AsyncSubmitButton } from "./async-submit-button";
 export { Badge } from "./badge";
 export { badgeVariants } from "./badge-variants";
 export { Button } from "./button";
+export { Checkbox } from "./checkbox";
 export { Input } from "./input";
 export { Label } from "./label";
 export { PasswordInput } from "./password-input";

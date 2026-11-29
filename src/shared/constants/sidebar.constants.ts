@@ -88,7 +88,7 @@ export const sidebarLinks: SidebarLinks[] = [
     items: [
       {
         label: "المستخدمون والصلاحيات",
-        to: "/admin/team",
+        to: "/admin/users-and-permissions",
         icon: ShieldUser,
       },
       { label: "الإعدادات العامة", to: "/admin/settings", icon: Settings },

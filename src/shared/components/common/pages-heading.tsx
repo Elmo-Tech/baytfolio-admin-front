@@ -16,7 +16,7 @@ export const PagesHeading = ({
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-x-2 gap-y-4 pb-6">
       <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap-reverse items-center gap-3">
           <h1 className="text-[22px] font-bold text-primary leading-7">
             {title}
           </h1>

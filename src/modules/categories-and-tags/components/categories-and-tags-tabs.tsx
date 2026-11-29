@@ -10,7 +10,7 @@ export const CategoriesAndTagsTabs = () => {
 
   return (
     <Tabs value={params.type} className="pb-5">
-      <TabsList>
+      <TabsList className="sm:grid-cols-2">
         {cateAndTagsTabs.map(({ value, label }) => {
           return (
             <TabsTrigger

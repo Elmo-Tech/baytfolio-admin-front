@@ -1,19 +1,13 @@
-import {
-  Badge,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/shared/components/ui";
+import { Badge } from "@/shared/components/ui";
 import {
   FiltersBox,
+  SearchInputGroup,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/common";
-
-import { Search } from "lucide-react";
 
 import { useQueryStates } from "nuqs";
 import { promotionsParams } from "../utils/promotions-params";
@@ -27,20 +21,12 @@ export const PromotionsFilters = () => {
 
   return (
     <FiltersBox className="flex flex-col gap-3 sm:flex-row lg:items-center">
-      <InputGroup className="h-10 min-h-10 min-w-0 flex-1">
-        <InputGroupAddon align="inline-start" className="px-3 text-text-muted">
-          <Search size={18} aria-hidden="true" />
-        </InputGroupAddon>
-
-        <InputGroupInput
-          type="search"
-          value={search}
-          onChange={(event) =>
-            setParams({ search: event.target.value, page: 1 })
-          }
-          placeholder="ابحث باسم الغرفة أو الباقة أو المعرض..."
-        />
-      </InputGroup>
+      <SearchInputGroup
+        className="min-w-0 flex-1"
+        value={search}
+        onChange={(event) => setParams({ search: event.target.value, page: 1 })}
+        placeholder="ابحث باسم الغرفة أو الباقة أو المعرض..."
+      />
 
       <div className="flex flex-col gap-3 min-[540px]:flex-row min-[540px]:flex-wrap min-[540px]:items-center">
         <Select

@@ -65,11 +65,16 @@ export const PromotionsPricingRow = ({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                onChange={(event) =>
+                onChange={(event) => {
+                  const nextValue = event.target.value;
+                  const parsedValue = Number(nextValue);
+
                   field.onChange(
-                    event.target.value === "" ? "" : event.target.valueAsNumber,
-                  )
-                }
+                    nextValue === "" || Number.isNaN(parsedValue)
+                      ? ""
+                      : parsedValue,
+                  );
+                }}
                 type="number"
                 min={1}
                 step="any"

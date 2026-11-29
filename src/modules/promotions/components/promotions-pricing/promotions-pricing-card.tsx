@@ -23,17 +23,23 @@ import {
 import { PromotionsPricingRow } from "./promotions-pricing-row";
 
 export const PromotionsPricingCard = () => {
+  const defaultValues: PromotionsPricingFormInput = {
+    roomDailyPrice: 0,
+    packageDailyPrice: 0,
+    bannerDailyPrice: 0,
+  };
+
+  promotionsPricingData.forEach((item) => {
+    defaultValues[promotionsPricingFieldNames[item.type]] = item.price;
+  });
+
   const form = useForm<
     PromotionsPricingFormInput,
     unknown,
     PromotionsPricingFormValues
   >({
     resolver: zodResolver(promotionsPricingSchema),
-    defaultValues: {
-      roomDailyPrice: 200,
-      packageDailyPrice: 250,
-      bannerDailyPrice: 300,
-    },
+    defaultValues,
   });
 
   const onSubmit = () => {};

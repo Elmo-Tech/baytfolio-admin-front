@@ -24,11 +24,11 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list flex flex-wrap gap-3 w-fit items-center rounded-lg p-[3px] group-data-horizontal/tabs:h-fit group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+  "group/tabs-list grid grid-cols-1 gap-2! rounded-xl border border-border p-2 w-full items-center group-data-horizontal/tabs:h-fit group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
   {
     variants: {
       variant: {
-        default: "bg-transparent",
+        default: "bg-white",
         line: "gap-1 bg-transparent",
       },
     },

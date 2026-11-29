@@ -20,6 +20,7 @@ import {
   PrivacyPolicyPage,
   TermsAndConditionsPage,
 } from "@/modules/cms";
+import { UsersAndPermissionsPage } from "@/modules/users-and-permissions";
 
 export const adminRoutes = [
   {
@@ -91,6 +92,7 @@ export const adminRoutes = [
               },
             ],
           },
+          { path: "users-and-permissions", Component: UsersAndPermissionsPage },
         ],
       },
     ],
