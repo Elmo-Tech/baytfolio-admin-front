@@ -97,7 +97,6 @@ export {
   DialogTitle,
   DialogTrigger,
 } from "./dialog";
-
 export {
   Pagination,
   PaginationContent,
@@ -107,3 +106,11 @@ export {
   PaginationNext,
   PaginationPrevious,
 } from "./pagination";
+
+export {
+  Progress,
+  ProgressTrack,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressValue,
+} from "./progress";

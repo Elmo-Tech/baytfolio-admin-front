@@ -12,6 +12,7 @@ import { UserDetailsPage, UsersPage } from "@/modules/users";
 import { CategoriesAndTagsPage } from "@/modules/categories-and-tags";
 import { ReviewsPage } from "@/modules/reviews";
 import { PromotionsPage } from "@/modules/promotions";
+import { BusinessAccountsPage } from "@/modules/business-accounts";
 import { AnalyticsPage } from "@/modules/analytics";
 import {
   CMSPage,
@@ -74,6 +75,10 @@ export const adminRoutes = [
           {
             path: "promotions",
             Component: PromotionsPage,
+          },
+          {
+            path: "business-accounts",
+            Component: BusinessAccountsPage,
           },
           { path: "analytics", Component: AnalyticsPage },
           {

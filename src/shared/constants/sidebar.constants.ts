@@ -67,7 +67,7 @@ export const sidebarLinks: SidebarLinks[] = [
       },
       {
         label: "الحسابات التجارية والحدود",
-        to: "/admin/commercial-accounts",
+        to: "/admin/business-accounts",
         icon: Wallet,
       },
     ],
