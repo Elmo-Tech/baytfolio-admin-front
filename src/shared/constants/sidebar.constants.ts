@@ -91,7 +91,11 @@ export const sidebarLinks: SidebarLinks[] = [
         to: "/admin/users-and-permissions",
         icon: ShieldUser,
       },
-      { label: "الإعدادات العامة", to: "/admin/settings", icon: Settings },
+      {
+        label: "الإعدادات العامة",
+        to: "/admin/general-settings",
+        icon: Settings,
+      },
       { label: "سجل العمليات", to: "/admin/activity-log", icon: Clock3 },
     ],
   },

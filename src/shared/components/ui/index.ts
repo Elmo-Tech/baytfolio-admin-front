@@ -84,6 +84,8 @@ export {
 } from "./input-otp";
 
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
+export { Switch } from "./switch";
+export { RadioGroup, RadioGroupItem } from "./radio-group";
 
 export {
   Dialog,

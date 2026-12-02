@@ -28,10 +28,16 @@ function SelectGroup({
 }
 
 function SelectValue({
+  className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return (
-    <SelectPrimitive.Value dir="rtl" data-slot="select-value" {...props} />
+    <SelectPrimitive.Value
+      dir="rtl"
+      data-slot="select-value"
+      className={cn("block min-w-0 flex-1 truncate", className)}
+      {...props}
+    />
   );
 }
 
@@ -52,13 +58,13 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "relative flex h-full min-h-11 py-2 items-center justify-end gap-3 bg-background rounded-md border border-border px-3.5 md:p-5 pr-3 pe-2 ps-2.5 text-sm font-medium text-primary leading-6 whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex h-full min-h-11 min-w-0 max-w-full overflow-hidden py-2 items-center justify-end gap-3 bg-background rounded-md border border-border px-3.5 md:p-5 pr-3 pe-2 ps-2.5 text-sm font-medium text-primary leading-6 whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 [&_[data-slot=select-value]]:min-w-0 [&_[data-slot=select-value]]:flex-1 [&_[data-slot=select-value]]:truncate dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
-      <div className="flex-1 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {!selectIcon ? (
             <SlidersHorizontal size={14} className="text-secondary" />
           ) : (
@@ -77,7 +83,7 @@ function SelectTrigger({
         <SelectPrimitive.Icon asChild>
           <ChevronDownIcon
             size={14}
-            className="pointer-events-none text-primary"
+            className="pointer-events-none shrink-0 text-primary"
           />
         </SelectPrimitive.Icon>
       </div>

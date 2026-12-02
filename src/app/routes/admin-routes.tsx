@@ -23,6 +23,7 @@ import {
 } from "@/modules/cms";
 import { UsersAndPermissionsPage } from "@/modules/users-and-permissions";
 import { ActivityLogPage } from "@/modules/activity-log";
+import { GeneralSettingsPage } from "@/modules/general-settings";
 
 export const adminRoutes = [
   {
@@ -100,6 +101,7 @@ export const adminRoutes = [
           },
           { path: "users-and-permissions", Component: UsersAndPermissionsPage },
           { path: "activity-log", Component: ActivityLogPage },
+          { path: "general-settings", Component: GeneralSettingsPage },
         ],
       },
     ],
