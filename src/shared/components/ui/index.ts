@@ -116,3 +116,13 @@ export {
   ProgressLabel,
   ProgressValue,
 } from "./progress";
+
+export {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartStyle,
+  type ChartConfig,
+} from "./chart";

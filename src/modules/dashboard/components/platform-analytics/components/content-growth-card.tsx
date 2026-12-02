@@ -1,14 +1,28 @@
-import { CONTENT_GROWTH_CHART } from "../constants/platform-analytics-charts";
-import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+
 import {
-  getContentGrowthGridY,
-  getContentGrowthLabelX,
-} from "../utils/platform-analytics-charts";
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/shared/components/ui/chart";
+
+import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
 import AnalyticsCard from "./analytics-card";
+
+const chartConfig = {
+  rooms: {
+    label: "الغرف",
+    color: "var(--color-brand-navy)",
+  },
+  packages: {
+    label: "الباقات",
+    color: "var(--color-brand-gold-strong)",
+  },
+} satisfies ChartConfig;
 
 export default function ContentGrowthCard() {
   const { contentGrowth } = usePlatformAnalytics();
-  const { width, height, padding, gridLines } = CONTENT_GROWTH_CHART;
 
   return (
     <AnalyticsCard
@@ -31,58 +45,53 @@ export default function ContentGrowthCard() {
         </div>
 
         <div className="min-h-0 flex-1">
-          <svg
-            className="h-full min-h-[170px] w-full overflow-visible"
-            viewBox={`0 0 ${width} ${height}`}
-            role="img"
-            aria-label="مخطط نمو الغرف والباقات المنشورة"
-            preserveAspectRatio="none"
+          <ChartContainer
+            config={chartConfig}
+            className="aspect-auto h-42.5 w-full"
           >
-            {gridLines.map((line) => {
-              const y = getContentGrowthGridY(line);
-              return (
-                <line
-                  key={line}
-                  x1={padding.left}
-                  x2={width - padding.right}
-                  y1={y}
-                  y2={y}
-                  className="stroke-users-table-divider"
-                  strokeDasharray="3 4"
-                  strokeWidth="1"
-                />
-              );
-            })}
+            <LineChart
+              accessibilityLayer
+              data={contentGrowth.points}
+              margin={{ top: 12, right: 8, bottom: 0, left: 8 }}
+            >
+              <CartesianGrid
+                vertical={false}
+                strokeDasharray="3 4"
+                className="stroke-users-table-divider"
+              />
 
-            <polyline
-              points={contentGrowth.roomPoints}
-              fill="none"
-              className="stroke-brand-navy"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <polyline
-              points={contentGrowth.packagePoints}
-              fill="none"
-              className="stroke-brand-gold-strong"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+              <XAxis
+                dataKey="month"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tick={{
+                  fontSize: 10,
+                  className: "fill-users-text-subtle",
+                }}
+              />
 
-            {contentGrowth.points.map((point, index) => (
-              <text
-                key={point.month}
-                x={getContentGrowthLabelX(index, contentGrowth.points.length)}
-                y={height - 4}
-                textAnchor="middle"
-                className="fill-users-text-subtle text-[10px]"
-              >
-                {point.month}
-              </text>
-            ))}
-          </svg>
+              <YAxis hide domain={[0, 240]} />
+
+              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+
+              <Line
+                dataKey="rooms"
+                type="linear"
+                stroke="var(--color-rooms)"
+                strokeWidth={2.5}
+                dot={false}
+              />
+
+              <Line
+                dataKey="packages"
+                type="linear"
+                stroke="var(--color-packages)"
+                strokeWidth={2}
+                dot={false}
+              />
+            </LineChart>
+          </ChartContainer>
         </div>
       </div>
     </AnalyticsCard>

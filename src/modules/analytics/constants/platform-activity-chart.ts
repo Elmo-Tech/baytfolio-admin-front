@@ -12,15 +12,3 @@ export const ACTIVITY_CHART_SERIES = [
     color: "var(--color-users-stat-success-fg)",
   },
 ] as const;
-
-export const ACTIVITY_CHART_LAYOUT = {
-  maxValue: 60,
-  height: 180,
-  width: 680,
-  topOffset: 18,
-  leftOffset: 42,
-  groupWidth: 130,
-  barWidth: 16,
-  barGap: 4,
-  ticks: [0, 15, 30, 45, 60],
-} as const;

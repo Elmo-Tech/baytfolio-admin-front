@@ -1,14 +1,23 @@
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+
 import {
-  ACTIVITY_CHART_LAYOUT,
-  ACTIVITY_CHART_SERIES,
-} from "../constants/platform-activity-chart";
-import { getPlatformActivityChart } from "../utils/platform-activity-chart-view";
-import { getActivityTickY } from "../utils/platform-activity-chart";
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/shared/components/ui";
+
+import { activityData } from "../api/analytics.mock";
+import { ACTIVITY_CHART_SERIES } from "../constants/platform-activity-chart";
+
+const chartConfig = Object.fromEntries(
+  ACTIVITY_CHART_SERIES.map((series) => [
+    series.key,
+    { label: series.label, color: series.color },
+  ]),
+) satisfies ChartConfig;
 
 export default function PlatformActivityChart() {
-  const { weekGroups } = getPlatformActivityChart();
-  const { width, height, leftOffset, ticks } = ACTIVITY_CHART_LAYOUT;
-
   return (
     <section className="rounded-lg border border-border-subtle bg-card p-4 shadow-sm sm:p-5">
       <div className="flex flex-col justify-between gap-3 border-b border-border-divider pb-4 sm:flex-row sm:items-start">
@@ -41,62 +50,47 @@ export default function PlatformActivityChart() {
       </div>
 
       <div className="mt-4 w-full overflow-x-auto">
-        <svg
-          viewBox={`0 0 ${width + leftOffset + 10} ${height + 55}`}
-          role="img"
-          aria-label="رسم بياني يوضح نشاط المنصة خلال أربعة أسابيع"
-          className="h-auto min-w-[560px] w-full"
+        <ChartContainer
+          config={chartConfig}
+          dir="ltr"
+          className="aspect-auto h-87.75 w-full min-w-140"
         >
-          {ticks.map((tick) => {
-            const y = getActivityTickY(tick);
-            return (
-              <g key={tick}>
-                <line
-                  x1={leftOffset}
-                  x2={width + leftOffset}
-                  y1={y}
-                  y2={y}
-                  stroke="var(--color-border-divider)"
-                  strokeDasharray="3 4"
-                />
-                <text
-                  x={leftOffset - 10}
-                  y={y + 4}
-                  textAnchor="end"
-                  fontSize="12"
-                  fill="var(--color-text-muted)"
-                >
-                  {tick}
-                </text>
-              </g>
-            );
-          })}
+          <BarChart accessibilityLayer data={activityData}>
+            <CartesianGrid
+              vertical={false}
+              stroke="var(--color-border-divider)"
+              strokeDasharray="3 4"
+            />
 
-          {weekGroups.map((group) => (
-            <g key={group.week}>
-              {group.bars.map((bar) => (
-                <rect
-                  key={bar.key}
-                  x={bar.x}
-                  y={bar.y}
-                  width={bar.width}
-                  height={bar.height}
-                  rx="2"
-                  fill={bar.color}
-                />
-              ))}
-              <text
-                x={group.center}
-                y={group.labelY}
-                textAnchor="middle"
-                fontSize="12"
-                fill="var(--color-text-secondary)"
-              >
-                {group.week}
-              </text>
-            </g>
-          ))}
-        </svg>
+            <XAxis
+              dataKey="week"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tick={{ fontSize: 12, fill: "var(--color-text-secondary)" }}
+            />
+
+            <YAxis
+              domain={[0, 60]}
+              ticks={[0, 15, 30, 45, 60]}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tick={{ fontSize: 12, fill: "var(--color-text-muted)" }}
+            />
+
+            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+
+            {ACTIVITY_CHART_SERIES.map((series) => (
+              <Bar
+                key={series.key}
+                dataKey={series.key}
+                fill={`var(--color-${series.key})`}
+                radius={[2, 2, 0, 0]}
+              />
+            ))}
+          </BarChart>
+        </ChartContainer>
       </div>
     </section>
   );
