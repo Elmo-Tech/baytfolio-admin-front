@@ -4,7 +4,7 @@ import {
   formatCurrency,
   formatOnboardingDate,
   getActivityLabel,
-} from "../utils/onboarding-review.utils";
+} from "./onboarding-review.utils";
 import type { ShowroomJoinRequest } from "../types/showroom-join-requests.types";
 
 export function getOnboardingReview(

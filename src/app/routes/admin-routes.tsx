@@ -1,29 +1,32 @@
 import { redirect } from "react-router";
 
 import { AdminLayout } from "@/app/admin-layout";
-import { DashboardPage } from "@/modules/dashboard";
+import { DashboardPage } from "@/modules/admin-modules/dashboard";
 import {
   ShowroomJoinRequestDetailsPage,
   ShowroomJoinRequestsPage,
   ShowroomOnboardingWizardPage,
-} from "@/modules/showroom-join-requests";
-import { ShowroomDetailsPage, ShowroomsPage } from "@/modules/showrooms";
-import { UserDetailsPage, UsersPage } from "@/modules/users";
-import { CategoriesAndTagsPage } from "@/modules/categories-and-tags";
-import { ReviewsPage } from "@/modules/reviews";
-import { PromotionsPage } from "@/modules/promotions";
-import { BusinessAccountsPage } from "@/modules/business-accounts";
-import { AnalyticsPage } from "@/modules/analytics";
+} from "@/modules/admin-modules/showroom-join-requests";
+import {
+  ShowroomDetailsPage,
+  ShowroomsPage,
+} from "@/modules/admin-modules/showrooms";
+import { UserDetailsPage, UsersPage } from "@/modules/admin-modules/users";
+import { CategoriesAndTagsPage } from "@/modules/admin-modules/categories-and-tags";
+import { ReviewsPage } from "@/modules/admin-modules/reviews";
+import { PromotionsPage } from "@/modules/admin-modules/promotions";
+import { BusinessAccountsPage } from "@/modules/admin-modules/business-accounts";
+import { AnalyticsPage } from "@/modules/admin-modules/analytics";
 import {
   CMSPage,
   ContactInformationPage,
   HelpCenterPage,
   PrivacyPolicyPage,
   TermsAndConditionsPage,
-} from "@/modules/cms";
-import { UsersAndPermissionsPage } from "@/modules/users-and-permissions";
-import { ActivityLogPage } from "@/modules/activity-log";
-import { GeneralSettingsPage } from "@/modules/general-settings";
+} from "@/modules/admin-modules/cms";
+import { UsersAndPermissionsPage } from "@/modules/admin-modules/users-and-permissions";
+import { ActivityLogPage } from "@/modules/admin-modules/activity-log";
+import { GeneralSettingsPage } from "@/modules/admin-modules/general-settings";
 
 export const adminRoutes = [
   {

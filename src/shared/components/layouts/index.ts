@@ -1,2 +1,3 @@
-export { AdminSidebar } from "./admin-sidebar/admin-sidebar";
-export { AdminHeader } from "./admin-header/admin-header";
+export { Sidebar } from "./dashboard-sidebar/sidebar";
+export { Header } from "./dashboard-header/header";
+export { DashboardLayout } from "./dashboard-layout/dashboard-layout";

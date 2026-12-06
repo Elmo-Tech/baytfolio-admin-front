@@ -5,9 +5,19 @@ import { ChevronRight } from "lucide-react";
 
 import { useSidebarStore } from "@/shared/store/sidebar-store";
 
-import { sidebarLinks } from "../../../constants/sidebar.constants";
+import type { SidebarLinks } from "../../../types/sidebar-links.types";
+import type {
+  SidebarBrandData,
+  SidebarFooterData,
+} from "../../../types/dashboard-sidebar.types";
 
-export const AdminSidebar = () => {
+export interface SidebarProps {
+  brand: SidebarBrandData;
+  groups: SidebarLinks[];
+  footer?: SidebarFooterData;
+}
+
+export const Sidebar = ({ brand, groups, footer }: SidebarProps) => {
   const isOpen = useSidebarStore((state) => state.isOpen);
   const close = useSidebarStore((state) => state.close);
 
@@ -24,17 +34,15 @@ export const AdminSidebar = () => {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold leading-6 text-text-primary">
-                BaytFolio
+                {brand.title}
               </h2>
 
               <span className="rounded-sm border border-border-warm bg-background px-2 py-1 text-[10px] font-bold tracking-wider text-brand-gold-strong">
-                ADMIN
+                {brand.badge}
               </span>
             </div>
 
-            <p className="mt-1 text-xs text-text-muted">
-              بوابة الإدارة المركزية
-            </p>
+            <p className="mt-1 text-xs text-text-muted">{brand.subtitle}</p>
           </div>
         </div>
 
@@ -51,7 +59,7 @@ export const AdminSidebar = () => {
       </div>
 
       <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-5 scrollbar-none">
-        {sidebarLinks.map((group) => (
+        {groups.map((group) => (
           <section key={group.title} className="space-y-3">
             <h3 className="px-3 text-xs font-medium leading-5 text-text-muted">
               {group.title}
@@ -65,6 +73,21 @@ export const AdminSidebar = () => {
           </section>
         ))}
       </nav>
+
+      {footer && (
+        <div className="p-3">
+          <div className="flex items-center justify-between rounded-lg border border-border-divider bg-background px-3 py-2.5">
+            <span className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+              <span className="size-2 rounded-full bg-success" />
+              {footer.label}
+            </span>
+
+            <span className="text-xs font-semibold text-success">
+              {footer.status}
+            </span>
+          </div>
+        </div>
+      )}
     </aside>
   );
 };
