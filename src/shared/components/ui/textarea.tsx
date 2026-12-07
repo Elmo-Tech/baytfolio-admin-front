@@ -16,7 +16,7 @@ export function Textarea({
     <textarea
       className={
         presentation
-          ? cn(textareaPresentations[presentation], className)
+          ? cn(textareaPresentations[presentation], "bg-background", className)
           : className
       }
       {...props}
