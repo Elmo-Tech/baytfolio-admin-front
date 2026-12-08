@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 import { BtnV2 } from "@/shared/components/common";
 
 import { CheckCircle2, Clock3, Reply, Star } from "lucide-react";
@@ -16,7 +18,7 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
           {review.product}
         </h3>
 
-        <span className="flex shrink-0 items-center gap-0.5" dir="ltr">
+        <span className="flex shrink-0 items-center gap-0.5">
           {Array.from({ length: review.rating }).map((_, index) => (
             <Star key={index} className="size-3.5 fill-accent text-accent" />
           ))}
@@ -67,9 +69,11 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
               بانتظار ردك
             </span>
 
-            <BtnV2 size="sm" className="rounded-sm">
-              <Reply className="size-3.5" />
-              الرد
+            <BtnV2 asChild size="sm" className="rounded-sm">
+              <Link to="/vendor/reviews?review=2">
+                <Reply className="size-3.5" />
+                الرد
+              </Link>
             </BtnV2>
           </span>
         )}
