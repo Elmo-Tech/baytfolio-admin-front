@@ -3,7 +3,7 @@ import { redirect } from "react-router";
 import { VendorLayout } from "@/app/vendor-layout";
 import { DashboardPage } from "@/modules/vendor-modules/dashboard";
 import { ShowroomProfilePage } from "@/modules/vendor-modules/showroom-profile";
-import { RoomsPage } from "@/modules/vendor-modules/rooms";
+import { CreateRoomPage, RoomsPage } from "@/modules/vendor-modules/rooms";
 import { PackagesPage } from "@/modules/vendor-modules/packages";
 import { ReviewsPage } from "@/modules/vendor-modules/reviews";
 import { PromotionsPage } from "@/modules/vendor-modules/promotions";
@@ -24,6 +24,7 @@ export const vendorRoutes = [
           { path: "dashboard", Component: DashboardPage },
           { path: "showroom-profile", Component: ShowroomProfilePage },
           { path: "rooms", Component: RoomsPage },
+          { path: "rooms/create", Component: CreateRoomPage },
           { path: "packages", Component: PackagesPage },
           { path: "reviews", Component: ReviewsPage },
           { path: "promotions", Component: PromotionsPage },

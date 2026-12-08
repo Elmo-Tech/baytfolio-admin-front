@@ -13,7 +13,6 @@ export const SidebarLink = ({ item }: SidebarLinkProps) => {
   return (
     <NavLink
       to={item.to}
-      end={item.to !== "/admin/users"}
       className={({ isActive }) =>
         [
           "flex min-h-10.5 items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-200",

@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 import { BtnV2, PagesHeading } from "@/shared/components/common";
 import { ActiveCampaignsCard } from "../components/active-campaigns-card";
 import { ContentStatusCard } from "../components/content-status-card";
@@ -20,9 +22,11 @@ export const DashboardPage = () => {
             إضافة باقة
           </BtnV2>
 
-          <BtnV2>
-            <Plus />
-            إضافة غرفة
+          <BtnV2 asChild>
+            <Link to="/vendor/rooms/create">
+              <Plus />
+              إضافة غرفة
+            </Link>
           </BtnV2>
         </div>
       </PagesHeading>
