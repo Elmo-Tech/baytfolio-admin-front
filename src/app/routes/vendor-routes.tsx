@@ -4,7 +4,10 @@ import { VendorLayout } from "@/app/vendor-layout";
 import { DashboardPage } from "@/modules/vendor-modules/dashboard";
 import { ShowroomProfilePage } from "@/modules/vendor-modules/showroom-profile";
 import { CreateRoomPage, RoomsPage } from "@/modules/vendor-modules/rooms";
-import { PackagesPage } from "@/modules/vendor-modules/packages";
+import {
+  CreatePackagePage,
+  PackagesPage,
+} from "@/modules/vendor-modules/packages";
 import { ReviewsPage } from "@/modules/vendor-modules/reviews";
 import { PromotionsPage } from "@/modules/vendor-modules/promotions";
 import { AnalyticsPage } from "@/modules/vendor-modules/analytics";
@@ -26,6 +29,7 @@ export const vendorRoutes = [
           { path: "rooms", Component: RoomsPage },
           { path: "rooms/create", Component: CreateRoomPage },
           { path: "packages", Component: PackagesPage },
+          { path: "packages/create", Component: CreatePackagePage },
           { path: "reviews", Component: ReviewsPage },
           { path: "promotions", Component: PromotionsPage },
           { path: "analytics", Component: AnalyticsPage },

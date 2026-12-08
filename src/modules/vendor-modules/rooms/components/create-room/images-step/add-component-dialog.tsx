@@ -63,29 +63,32 @@ export const AddComponentDialog = ({ children }: AddComponentDialogProps) => {
                 <span className="text-destructive">*</span>
               </FieldLabel>
               <div className="flex h-11 items-center justify-between rounded-xl border border-border bg-background px-2">
-                <button
+                <BtnV2
                   type="button"
+                  variant="none"
                   aria-label="زيادة الكمية"
-                  className="flex size-8 items-center justify-center rounded-lg hover:bg-white"
+                  className="size-8! rounded-lg hover:bg-white"
                 >
                   <Plus className="size-4" />
-                </button>
+                </BtnV2>
                 <span className="font-bold text-text-primary">1</span>
-                <button
+                <BtnV2
                   type="button"
+                  variant="none"
                   aria-label="تقليل الكمية"
-                  className="flex size-8 items-center justify-center rounded-lg hover:bg-white"
+                  className="size-8! rounded-lg hover:bg-white"
                 >
                   <Minus className="size-4" />
-                </button>
+                </BtnV2>
               </div>
             </Field>
 
             <Field>
               <FieldLabel>صورة القطعة</FieldLabel>
-              <button
+              <BtnV2
                 type="button"
-                className="flex h-11 items-center gap-3 rounded-xl border border-border bg-background px-3 text-sm font-medium text-text-primary"
+                variant="none"
+                className="h-11! w-full! justify-start gap-3 rounded-xl border border-border bg-background px-3! text-sm font-medium text-text-primary hover:bg-background"
               >
                 <img
                   src={roomImages[0].image}
@@ -93,7 +96,7 @@ export const AddComponentDialog = ({ children }: AddComponentDialogProps) => {
                   className="size-8 rounded-md object-cover"
                 />
                 تبديل الصورة المرجعية
-              </button>
+              </BtnV2>
             </Field>
           </div>
 

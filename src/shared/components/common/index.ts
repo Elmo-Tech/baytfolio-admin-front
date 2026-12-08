@@ -27,3 +27,4 @@ export { FiltersBox } from "./filters-box";
 export { TabCount } from "./tab-count";
 export { SearchInputGroup } from "./search-input-group";
 export { Textarea } from "./textarea-v2";
+export { WizardStepper, type WizardStep } from "./wizard-stepper";

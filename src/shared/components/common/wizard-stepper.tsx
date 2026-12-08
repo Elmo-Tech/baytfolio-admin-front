@@ -1,25 +1,34 @@
 import { Fragment } from "react";
 
-import { createRoomSteps } from "../../constants/rooms.constants";
+import { BtnV2 } from "./btn-v2";
 
-import type { CreateRoomStepKey } from "../../types/rooms.types";
-
-interface CreateRoomStepperProps {
-  activeStep: CreateRoomStepKey;
-  onStepChange: (step: CreateRoomStepKey) => void;
+export interface WizardStep<TStep extends string> {
+  value: TStep;
+  number: string;
+  title: string;
+  subtitle: string;
 }
 
-export const CreateRoomStepper = ({
+interface WizardStepperProps<TStep extends string> {
+  steps: WizardStep<TStep>[];
+  activeStep: TStep;
+  onStepChange: (step: TStep) => void;
+  ariaLabel: string;
+}
+
+export const WizardStepper = <TStep extends string>({
+  steps,
   activeStep,
   onStepChange,
-}: CreateRoomStepperProps) => {
+  ariaLabel,
+}: WizardStepperProps<TStep>) => {
   return (
     <nav
-      aria-label="خطوات إضافة غرفة"
+      aria-label={ariaLabel}
       className="rounded-xl border border-border-subtle bg-card p-3"
     >
       <ol className="flex flex-col gap-2 lg:flex-row lg:items-center">
-        {createRoomSteps.map((step, index) => {
+        {steps.map((step, index) => {
           const isActive = step.value === activeStep;
 
           return (
@@ -31,13 +40,14 @@ export const CreateRoomStepper = ({
                 />
               )}
               <li className="shrink-0">
-                <button
+                <BtnV2
                   type="button"
+                  variant="none"
                   onClick={() => onStepChange(step.value)}
                   aria-current={isActive ? "step" : undefined}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors lg:w-auto ${
+                  className={`h-auto! w-full! justify-start gap-3 rounded-xl px-3! py-2.5! text-start transition-colors lg:w-auto! ${
                     isActive
-                      ? "bg-brand-navy text-primary-foreground"
+                      ? "bg-brand-navy text-primary-foreground hover:bg-brand-navy"
                       : "hover:bg-background"
                   }`}
                 >
@@ -61,7 +71,7 @@ export const CreateRoomStepper = ({
                       {step.title}
                     </span>
                     <span
-                      className={`block truncate text-[11px] ${
+                      className={`block truncate text-[11px] font-normal ${
                         isActive
                           ? "text-primary-foreground/75"
                           : "text-text-secondary"
@@ -70,7 +80,7 @@ export const CreateRoomStepper = ({
                       {isActive ? "الخطوة الحالية" : step.subtitle}
                     </span>
                   </span>
-                </button>
+                </BtnV2>
               </li>
             </Fragment>
           );

@@ -26,13 +26,14 @@ export const ComponentProperties = () => {
           <Input defaultValue={row.label} aria-label="اسم الخاصية" />
           <Input defaultValue={row.value} aria-label={`قيمة ${row.label}`} />
           <Input defaultValue={row.unit} aria-label={`وحدة ${row.label}`} />
-          <button
+          <BtnV2
             type="button"
+            variant="none"
             aria-label={`حذف خاصية ${row.label}`}
-            className="flex size-9 items-center justify-center rounded-lg text-text-secondary hover:bg-background hover:text-destructive"
+            className="size-9! rounded-lg text-text-secondary hover:bg-background hover:text-destructive"
           >
             <Trash2 className="size-4" />
-          </button>
+          </BtnV2>
         </div>
       ))}
     </div>

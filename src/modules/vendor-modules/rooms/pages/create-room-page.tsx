@@ -1,5 +1,4 @@
-import { BtnV2, PagesHeading } from "@/shared/components/common";
-import { CreateRoomStepper } from "../components/create-room/create-room-stepper";
+import { BtnV2, PagesHeading, WizardStepper } from "@/shared/components/common";
 import { BasicRoomStep } from "../components/create-room/basic-step/basic-room-step";
 import { ImagesRoomStep } from "../components/create-room/images-step/images-room-step";
 import { PriceRoomStep } from "../components/create-room/price-step/price-room-step";
@@ -9,6 +8,7 @@ import { CreateRoomBottomBar } from "../components/create-room/create-room-botto
 import { Save } from "lucide-react";
 
 import { useCreateRoom } from "../hooks/use-create-room";
+import { createRoomSteps } from "../constants/rooms.constants";
 
 export const CreateRoomPage = () => {
   const {
@@ -36,9 +36,11 @@ export const CreateRoomPage = () => {
       </PagesHeading>
 
       <form onSubmit={form.handleSubmit(onSubmit)}>
-        <CreateRoomStepper
+        <WizardStepper
+          steps={createRoomSteps}
           activeStep={activeStep}
           onStepChange={onStepChange}
+          ariaLabel="خطوات إضافة غرفة"
         />
 
         <div className="mt-4">

@@ -17,9 +17,11 @@ export const DashboardPage = () => {
         description="ملخص سريع لحالة محتوى معرضك وأهم مؤشرات نشاطك على BaytFolio."
       >
         <div className="flex items-center gap-3">
-          <BtnV2 variant="white">
-            <Layers />
-            إضافة باقة
+          <BtnV2 variant="white" asChild>
+            <Link to="/vendor/packages/create">
+              <Layers />
+              إضافة باقة
+            </Link>
           </BtnV2>
 
           <BtnV2 asChild>
