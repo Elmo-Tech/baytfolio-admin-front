@@ -4,6 +4,24 @@ export { Badge } from "./badge";
 export { badgeVariants } from "./badge-variants";
 export { Button } from "./button";
 export { Checkbox } from "./checkbox";
+export {
+  Combobox,
+  ComboboxInput,
+  ComboboxContent,
+  ComboboxList,
+  ComboboxItem,
+  ComboboxGroup,
+  ComboboxLabel,
+  ComboboxCollection,
+  ComboboxEmpty,
+  ComboboxSeparator,
+  ComboboxChips,
+  ComboboxChip,
+  ComboboxChipsInput,
+  ComboboxTrigger,
+  ComboboxValue,
+} from "./combobox";
+export { useComboboxAnchor } from "./combobox-anchor";
 export { Input } from "./input";
 export { Label } from "./label";
 export { PasswordInput } from "./password-input";

@@ -45,7 +45,7 @@ export const CampaignCard = ({ campaign }: CampaignCardProps) => {
       </div>
 
       <BtnV2 asChild variant="white" size="sm" className="mt-3 rounded-md">
-        <Link to="/vendor/promotions">
+        <Link to={`/vendor/promotions?request=${campaign.id}`}>
           عرض الحملة
           <ExternalLink className="size-3.5" />
         </Link>
